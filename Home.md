@@ -1,9 +1,22 @@
 # Doc
-1. `self.active_sessions`:
-Schema: index = sessionID, comumns = `['endTime_datetime_updated', 'bytes_per_request_per_domain', 'servedReqID_per_domain', 'pendingReqID_per_domain']`
-1. `traffic_df`: 
-Schema: index = sessionID, columns = 'uid', 'bytesSent_per_request_per_domain'　(# of bytes sent per request per domain, ascending order as in buffer)
-1. `service_df`: 
+## self.active_sessions
+Stores the static and state information of on going sessions. Inherent index (sessionID) as well as all columns from session_df, and have the following additional columns:
+
+1. `'endTime_datetime_updated'`: when is the session expected to end? initialized with loged end time, may be modified based on service.
+2. `'bytes_per_request_per_domain'`: how many bytes goes into each requests of each domain? Stored as json-encoded dict, key is domain, value is the list of bytes for each request. This column is initiated here and will not be changed.
+3. `'pendingReqID_per_domain'`: which request of each domain is ready to be sent but not yet sent. json encoded dict, key is domain, value is a list of request IDs. Intialized as [1, ...., total#reqeusts]
+4. `'waitingReqID_per_domain'`: which request of each domain is sent but not yet served (queuing). json encoded dict, key is domain, value is a list of request IDs. Initialzed with empty dict.
+5. `'servedReqID_per_domain'`: which request of each domain is successfully served. json encoded dict, key is domain, value is a list of request IDs. Initialzed with empty dict.
+6. `'failedReqID_per_domain'`: which request of each domain is failed to be served. json encoded dict, key is domain, value is a list of request IDs. Initialzed with empty dict.
+
+## traffic_df
+A pandas.DataFrame containing traffic information for the current epoch. Index is ascending integer for sessions with requests, columns are：
+
+1. `'sessionID'`: session ID number for the bunch of requests, same as that in `self.session_df` and `self.active_sessions`.
+1. `'uid'`: user ID of this session, same at `self.session_df` and `self.active_sessions`.
+1. `'bytesSent_per_request_per_domain'`: how many bytes are there in each generated requests for each domain? Stored using json encoded dict with format `{domain1: [req1_id: req1_bytes, req2_id: req2_bytes, ...], domain2: ...}`.
+
+## service_df
 Schema: index = sessionID, columns = 'reqService_per_domain' (# served flag for each request in `traffic_df`
 
 # 2016.1.13
