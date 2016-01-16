@@ -1,5 +1,5 @@
 # Data structures
-## TrafficEmulator.active_sessions
+## `TrafficEmulator.active_sessions`
 Stores the static and state information of on going sessions. Inherent index (sessionID) as well as all columns from session_df, and have the following additional columns:
 
 1. `'endTime_datetime_updated'`: when is the session expected to end? initialized with loged end time, may be modified based on service.
@@ -9,21 +9,21 @@ Stores the static and state information of on going sessions. Inherent index (se
 5. `'servedReqID_per_domain'`: which request of each domain is successfully served. json encoded dict, key is domain, value is a list of request IDs. Initialzed with empty dict.
 6. `'failedReqID_per_domain'`: which request of each domain is failed to be served. json encoded dict, key is domain, value is a list of request IDs. Initialzed with empty dict.
 
-## TrafficServer
+## `TrafficServer.q`
 
 1. `'sessionID'`:
 1. `'uid'`: 
 1. `'bytesSent_per_request_per_domain'`:
 1. `'arriveTime_epoch'`
 
-## traffic_df
+## `traffic_df`
 A pandas.DataFrame containing traffic information for the current epoch. Index is ascending integer for sessions with requests, columns are：
 
 1. `'sessionID'`: session ID number for the bunch of requests, same as that in `self.session_df` and `self.active_sessions`.
 1. `'uid'`: user ID of this session, same at `self.session_df` and `self.active_sessions`.
 1. `'bytesSent_per_request_per_domain'`: how many bytes are there in each generated requests for each domain? Stored using json encoded dict with format `{domain1: [req1_id: req1_bytes, req2_id: req2_bytes, ...], domain2: ...}`.
 
-## service_df
+## `service_df`
 A pandas.DataFrame containing the traffic provided by the traffic server for current epoch. Index is arbitrary, services for all requests of a session is condensed in a row. Columns are：
 
 1. `'sessionID'`: session ID number for the bunch of requests, same as that in `self.session_df` and `self.active_sessions`.
