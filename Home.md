@@ -1,4 +1,4 @@
-# Doc
+# Data structures
 ## TrafficEmulator.active_sessions
 Stores the static and state information of on going sessions. Inherent index (sessionID) as well as all columns from session_df, and have the following additional columns:
 
@@ -29,11 +29,3 @@ A pandas.DataFrame containing the traffic provided by the traffic server for cur
 1. `'sessionID'`: session ID number for the bunch of requests, same as that in `self.session_df` and `self.active_sessions`.
 1. `'service_per_request_per_domain'`: what is the service for each request of each domain. May be `'serve'`, `'queue'`, or `'reject'`.
 
-# 2016.1.16
-1. 
-
-# 2016.1.13
-1. ~~if server has queuing capability, then the `traffic_emulator.__generate_Traffic__()` and `traffic_emulator.__update_buffer__` need to be changed.~~
-1. need a wrapper for `E` and `S` to expose only `observe` and `control` and hide all other methods.
-
-1. ~~service may be delayed, how to distinguish requests sent in different epochs?~~ Requests are unique in that they can be identified using `sessionID` and `reqID`.
