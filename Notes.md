@@ -2,7 +2,9 @@
 Test code take too long to run 100 episodes (sometimes never reach). Looked into the detailed path, find that the agent is stuck trying to walk into the wall. This obviously is due to insufficient exploration. So I implemented the soft-probability method for action choosing, by which the actions are chosen based on the exp() of its current q value.
 
 Still, after adding soft-prob the reward/episode still stuck at around 8. There are two possible problems.
+
 1. State scaling: Have to rescale the state representation with its range to make it fit within (-1,1) interval. Currently I'm not doing this. The resulting activation cannot distinguish between state value > 3.
+
 2. Reward clipping: is also important.
 
 # 2016.1.16
