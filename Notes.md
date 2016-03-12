@@ -4,7 +4,6 @@ Test code take too long to run 100 episodes (sometimes never reach). Looked into
 Still, after adding soft-prob the reward/episode still stuck at around 8. There are two possible problems.
 
 1. State scaling: Have to rescale the state representation with its range to make it fit within (-1,1) interval. Currently I'm not doing this. The resulting activation cannot distinguish between state value > 3.
-
 2. Reward clipping: is also important.
 
 # 2016.1.16
