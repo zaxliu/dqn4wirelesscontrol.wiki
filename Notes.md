@@ -1,5 +1,17 @@
 # 2016.3.15
+## State scaling
+Works well as expected.
+
+## Adjust reward to ~1
 To test the impact of out-of-range rewards, I rescaled max-reward to 1. The expected cum reward should then be 0.42. But this raise some problem in soft-probability, as the scale of Q values differs too little after exp(). I tried exe**10(), but the probabilities differ too much this time. So I switched back to fixed_epsilon. (Seems annealing is a worthy to-do). Now after doing this, the cum rewards can come up to 0.29, not far from q-table method's 0.33 (epsilon=0.2).
+
+## Linear output layer
+A straight-forward solution for output scaling is to apply the inverse Sigmoid function. Now if the non-linearity used for the output layer is Sigmoid, then the overall effect is a linear output layer. So I modified the NN structure to have a linear output layer. The result is good for reward @1 and @10, but for @100 the agent start to stuck in the maze for ultra-long periods (100s or >1000 steps/episode) and can't learn at all.
+
+For debugging I printed out the sum-loss in each episode. Each time the agent is stuck in a long episode, the loss will spike up. So I figured the reason may be that the samples are dominated by useless r=0 samples, so I reduced Null-reward to -1, still the problem persists. So wrong guess.
+
+How about the gradient? For a linear output layer, the error propagated back is not squeezed at high error value, then there may be chance the learning_rate*gradient is too big a step. I reduced learning_rate from 0.01 to 0.001, now things look good.
+
 
 # 2016.3.11
 Test code take too long to run 100 episodes (sometimes never reach). Looked into the detailed path, find that the agent is stuck trying to walk into the wall. This obviously is due to insufficient exploration. So I implemented the soft-probability method for action choosing, by which the actions are chosen based on the exp() of its current q value.
