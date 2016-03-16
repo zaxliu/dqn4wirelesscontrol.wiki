@@ -10,8 +10,7 @@ A straight-forward solution for output scaling is to apply the inverse Sigmoid f
 
 For debugging I printed out the sum-loss in each episode. Each time the agent is stuck in a long episode, the loss will spike up. So I figured the reason may be that the samples are dominated by useless r=0 samples, so I reduced Null-reward to -1, still the problem persists. So wrong guess.
 
-How about the gradient? For a linear output layer, the error propagated back is not squeezed at high error value, then there may be chance the learning_rate*gradient is too big a step. I reduced learning_rate from 0.01 to 0.001, now things look good.
-
+How about the gradient? For a linear output layer, the error propagated back is not squeezed at high error value, then there may be chance the learning_rate*gradient is too big a step. I reduced learning_rate from 0.01 to 0.001, now things look good. But this method seems ugly, cause we have to try a few times to figure out the proper range for learning rate. So I figured, why not simply scale the sigmoid output by some constant factor (or equivalently scale down the target)? So I tried reducing reward by a factor of 100, and it also worked, without changing learning rate. The next step should be devicing a adaptive method for updating the scaling factor.
 
 # 2016.3.11
 Test code take too long to run 100 episodes (sometimes never reach). Looked into the detailed path, find that the agent is stuck trying to walk into the wall. This obviously is due to insufficient exploration. So I implemented the soft-probability method for action choosing, by which the actions are chosen based on the exp() of its current q value.
