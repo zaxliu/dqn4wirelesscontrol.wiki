@@ -1,3 +1,6 @@
+# 2016.3.23
+Traffic serve dedup logic only handles double duplication. How about larger?
+
 # 2016.3.15
 ## State scaling
 Works well as expected.
