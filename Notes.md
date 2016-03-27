@@ -1,3 +1,13 @@
+# 2016.3.27
+<ul>
+<li> ~~`TrafficServer.observe()` has a buggy logic. Traffic in current time-slot is added to queue before compiling observation. Therefore the queue observation will double count it.~~</li>
+<li> Logging format: 
+     <ul>
+        <li>don't know exact time</li>
+        <li>When nn is learning?</li>
+     </ul>
+</ul>
+
 # 2016.3.23
 Traffic serve dedup logic only handles double duplication. How about larger?
 
